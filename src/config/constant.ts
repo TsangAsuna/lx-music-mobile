@@ -78,6 +78,9 @@ export const storageDataPrefix = {
   dislikeList: '@dislike_list',
 
   userApi: '@user_api__',
+
+  annualReport: '@annual_report_data_v1',
+  annualReportNotice: '@annual_report_notice_v1',
 } as const
 
 // v0.x.x 版本的 data keys
@@ -105,6 +108,7 @@ export const NAV_MENUS = [
   { id: 'nav_love', icon: 'love' },
   // { id: 'download', icon: 'download-2' },
   { id: 'nav_setting', icon: 'setting' },
+  { id: 'nav_annual', icon: 'music_time' },
 ] as const
 
 export type NAV_ID_Type = typeof NAV_MENUS[number]['id']

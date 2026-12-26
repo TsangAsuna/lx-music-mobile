@@ -14,6 +14,7 @@ import settingState from '@/store/setting/state'
 import { checkUpdate } from '@/core/version'
 import { bootLog } from '@/utils/bootLog'
 import { cheatTip } from '@/utils/tools'
+import { initAnnualReport, initAnnualReportTracker, showAnnualReportNotice } from '@/core/annualReport'
 
 let isFirstPush = true
 const handlePushedHomeScreen = async() => {
@@ -23,6 +24,7 @@ const handlePushedHomeScreen = async() => {
       isFirstPush = false
       void checkUpdate()
       void initDeeplink()
+      void showAnnualReportNotice()
     }
   } else {
     if (isFirstPush) isFirstPush = false
@@ -53,6 +55,9 @@ export default async() => {
 
   registerPlaybackService()
   bootLog('Playback Service Registered.')
+  await initAnnualReport()
+  initAnnualReportTracker()
+  bootLog('Annual report inited.')
   await initPlayer(setting)
   bootLog('Player inited.')
   await dataInit(setting)
