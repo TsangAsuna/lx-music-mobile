@@ -65,7 +65,8 @@ export default {
     global.state_event.playProgressChanged({ ...state.progress })
   },
   addPlayedList(info: LX.Player.PlayMusicInfo) {
-    if (state.playedList.some(m => m.musicInfo.id == info.musicInfo.id)) return
+    const index = state.playedList.findIndex(m => m.musicInfo.id == info.musicInfo.id)
+    if (index > -1) state.playedList.splice(index, 1)
     state.playedList.push(info)
 
     global.state_event.playPlayedListChanged({ ...state.playedList })

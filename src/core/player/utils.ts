@@ -126,7 +126,8 @@ export const filterList = async({ playedList, listId, list, playerMusicInfo, isN
 
   if (!filteredList.length && playedList.length) {
     clearPlayedList()
-    return { filteredList: canPlayList, playerIndex }
+    const nextList = playerMusicInfo ? canPlayList.filter(m => m.id != playerMusicInfo.id) : canPlayList
+    return { filteredList: nextList.length ? nextList : canPlayList, playerIndex }
   }
   return { filteredList, playerIndex }
 }
