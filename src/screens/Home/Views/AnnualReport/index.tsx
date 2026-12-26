@@ -62,10 +62,10 @@ const StatItem = memo(({ value, unit, label }: { value: string | number, unit?: 
   return (
     <View style={styles.statItem}>
       <View style={styles.statValueRow}>
-        <Text size={22} style={styles.bold} color={theme['c-primary']}>{value}</Text>
-        {unit ? <Text size={12} style={styles.statUnit} color={theme['c-font-label']}>{unit}</Text> : null}
+        <Text size={22} style={styles.bold} color={theme['c-primary']} numberOfLines={1}>{value}</Text>
+        {unit ? <Text size={12} style={styles.statUnit} color={theme['c-font-label']} numberOfLines={1}>{unit}</Text> : null}
       </View>
-      <Text size={12} color={theme['c-font-label']}>{label}</Text>
+      <Text size={12} color={theme['c-font-label']} numberOfLines={1}>{label}</Text>
     </View>
   )
 })
@@ -152,7 +152,7 @@ const Overview = memo(({ summary }: { summary: AnnualReportSummary }) => {
         <StatItem value={summary.playDays} unit="天" label="陪伴天数" />
       </View>
       <View style={styles.statsRow}>
-        <StatItem value={formatListenDuration(summary.avgDailyMs)} label="平均每天" />
+        <StatItem value={listenValue(summary.avgDailyMs)} unit={listenUnit(summary.avgDailyMs)} label="平均每天" />
         <StatItem value={summary.maxStreak} unit="天" label="最长连续" />
         <StatItem value={summary.totalSongs} unit="首" label="听过歌曲" />
       </View>
@@ -268,8 +268,8 @@ const Hero = memo(({ summary }: { summary: AnnualReportSummary }) => {
       <View style={styles.statsRow}>
         {stats.map(item => (
           <View key={item.label} style={styles.heroStatItem}>
-            <Text size={24} style={styles.bold} color="#fff">{item.value}</Text>
-            <Text size={12} color="rgba(255,255,255,0.75)">{item.label}({item.unit})</Text>
+            <Text size={24} style={styles.bold} color="#fff" numberOfLines={1}>{item.value}</Text>
+            <Text size={12} color="rgba(255,255,255,0.75)" numberOfLines={1}>{item.label}({item.unit})</Text>
           </View>
         ))}
       </View>
